@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Kegiatan Magang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+    <header>
+        <div class="overlay">
+          <h1>INOVASI MENU BARU SEBAGAI STRATEGI KETAHANAN USAHA<br>
+              DI SOP DURIAN MARGANDO
+          </h1>
+
+        <div class="identitas">
+    <div>
+        <h2>Nama Siswa</h2>
+        <p>
+            Adzka Zyan Putra Salaffi<br>
+            M. Fathan Ar-Raihan
+        </p>
+    </div>
+
+    <div>
+        <h2>Nama Pembimbing</h2>
+        <p>
+            Pris Indriasih S.Pd
+        </p>
+    </div>
+
+    </div>
+          <h3 style="margin-top:10px; font-weight:300; font-size:1.1rem; opacity:0.9;">
+                SMPIT DARUL ABIDIN - DEPOK
+          </h3>
+        </div>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="latar-belakang.html">Latar Belakang</a>
+        <a href="rumusan-masalah.html">Rumusan Masalah</a>
+        <a href="teori.html">Teori Pendukung</a>
+        <a href="pembahasan.html">Pembahasan</a>
+        <a href="simpulan.html">Simpulan</a>
+        <a href="daftar-pustaka.html">Daftar Pustaka</a>
+        <a href="lampiran.html">Lampiran</a>
+    </nav>
+
+    <section>
+        <h3 class="welcome">Selamat Datang</h3>
+
+        <p class="intro animate-text">
+            Website ini menyajikan hasil karya ilmiah mengenai <b>analisis perkembangan dan strategi ketahanan usaha Sop Durian Margando</b>. 
+            Disusun berdasarkan pengalaman dan pengamatan langsung selama kegiatan magang, dengan tujuan memberikan wawasan tentang dunia usaha kuliner serta strategi bertahan di tengah persaingan bisnis.
+        </p>
+    </section>
+<div class="nav-button">
+    <a href="index.html">Previous</a>
+    <a href="latar-belakang.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:12%"></div>
+    <p class="progress-text">Halaman 1 dari 8</p>
+</div>
+    <footer>
+        <p>&copy; 2026 - Laporan Magang</p>
+    </footer>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+<script>
+window.addEventListener("load", function(){
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.style.opacity = "0";
+        setTimeout(() => {
+            loader.style.display = "none";
+        }, 800);
+    }, 1000); // durasi loading (1 detik)
+});
+</script>
+</body>
+<div id="loader">
+    <div class="spinner"></div>
+    <p>Loading Website...</p>
+</div>
+<div id="progress-bar"></div>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pembahasan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<section>
+    <h2>Pembahasan</h2>
+
+    <!-- 1 -->
+    <h3>1. Strategi yang Diterapkan Sop Durian Margando untuk Menarik dan Mempertahankan Minat Konsumen</h3>
+
+    <p>Sop Durian Margando menarik dan mempertahankan konsumen dengan menjaga kualitas dan konsistensi rasa, menetapkan harga terjangkau, memberikan pelayanan yang baik, serta memanfaatkan media sosial untuk promosi. Penerapan strategi tersebut mampu meningkatkan kepuasan dan loyalitas pelanggan di tengah persaingan usaha kuliner.</p>
+
+    <!-- 2 -->
+    <h3>2. Inovasi Menu Baru dalam Membantu Usaha Sop Durian Margando Tetap Bertahan</h3>
+
+    <p>Inovasi menu baru menjadi faktor penting dalam menjaga keberlangsungan usaha Sop Durian Margando dengan menyesuaikan selera konsumen, menambah variasi, dan mengikuti tren. Hal ini mampu menarik konsumen baru, meningkatkan nilai jual, serta mendorong penjualan, sehingga usaha tetap bertahan di tengah persaingan.</p>
+
+    <!-- 3 -->
+    <h3>3. Bentuk Inovasi Menu Baru yang Dapat Dikembangkan di Sop Durian Margando</h3>
+
+    <p>Pengembangan inovasi menu seperti sop durian topping astor dan boba menjadi langkah strategis untuk meningkatkan daya tarik dan nilai jual produk. Variasi rasa dan tekstur yang unik serta mengikuti tren mampu menarik konsumen baru dan mempertahankan pelanggan lama, sehingga usaha dapat terus berkembang di tengah persaingan.</p>
+
+</section>
+<div class="nav-button">
+    <a href="teori.html">Previous</a>
+    <a href="simpulan.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:62%"></div>
+    <p class="progress-text">Halaman 5 dari 8</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>

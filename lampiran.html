@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lampiran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<section>
+    <h2>Lampiran</h2>
+
+    <div class="galeri">
+        <img src="image.5.jpeg" onclick="zoom(this)">
+        <img src="image.4.jpeg" onclick="zoom(this)">
+        <img src="image.3.jpeg" onclick="zoom(this)">
+        <img src="image.2.jpeg" onclick="zoom(this)">
+        <img src="image.6.jpeg" onclick="zoom(this)">
+        <img src="image.1.jpeg" onclick="zoom(this)">
+        <img src="foto7.jpg" onclick="zoom(this)">
+        <img src="foto8.jpg" onclick="zoom(this)">
+    </div>
+
+    <!-- Modal Zoom -->
+    <div id="modal" onclick="tutup()">
+        <img id="imgZoom">
+    </div>
+</section>
+<div class="nav-button">
+    <a href="daftar-pustaka.html">Previous</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:100%"></div>
+    <p class="progress-text">Halaman 8 dari 8</p>
+</div>
+<script>
+function zoom(img){
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("imgZoom").src = img.src;
+}
+
+function tutup(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rumusan Masalah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<section>
+    <h2>Rumusan Masalah</h2>
+
+    <div class="rumusan-box">
+        <div class="item">
+            1. Strategi apa saja yang diterapkan Sop Durian Margando untuk menarik dan mempertahankan minat konsumen?
+        </div>
+
+        <div class="item">
+            2. Bagaimana inovasi menu baru dapat membantu usaha Sop Durian Margando tetap bertahan?
+        </div>
+
+        <div class="item">
+            3. Bagaimana bentuk inovasi menu baru yang dapat dikembangkan di Sop Durian Margando?
+        </div>
+    </div>
+</section>
+<div class="nav-button">
+    <a href="latar-belakang.html">Previous</a>
+    <a href="teori.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:37%"></div>
+    <p class="progress-text">Halaman 3 dari 8</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>

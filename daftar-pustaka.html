@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Pustaka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<section>
+    <h2>Daftar Pustaka</h2>
+
+    <div class="pustaka">
+
+        <p>
+            Mada Mahfud. (2025). 
+            <i>Rahasia Sop Durian Margando Depok eksis sejak 15 tahun lalu: Rasa Wasgitel Racikan Penghobi Durian.</i> 
+            Diakses pada 30 Maret 2026, dari 
+            <a href="https://depok.inews.id/read/599501/rahasia-sop-durian-margando-depok-eksis-sejak-15-tahun-lalu-rasa-wasgitel-racikan-penghobi-durian" target="_blank">
+                https://depok.inews.id/read/599501/rahasia-sop-durian-margando-depok-eksis-sejak-15-tahun-lalu-rasa-wasgitel-racikan-penghobi-durian
+            </a>
+        </p>
+
+        <p>
+            Mada Mahfud. (2025). 
+            <i>Kerja sama cantik Sop Durian Margando dengan Karang Taruna lokal, sama-sama cuan pengunjung senang.</i> 
+            Diakses pada 30 Maret 2026, dari 
+            <a href="https://depok.inews.id/read/604866/kerja-sama-cantik-sop-durian-margando-dengan-karang-taruna-lokal-sama-sama-cuan-pengunjung-senang" target="_blank">
+                https://depok.inews.id/read/604866/kerja-sama-cantik-sop-durian-margando-dengan-karang-taruna-lokal-sama-sama-cuan-pengunjung-senang
+            </a>
+        </p>
+
+        <p>
+            Seputar Jakarta. (2025). 
+            <i>4 kuliner Depok yang hits dan rasanya juara (termasuk Sop Durian Margando).</i> 
+            Diakses pada 30 Maret 2026, dari 
+            <a href="https://kumparan.com/seputar-jakarta/4-kuliner-depok-yang-hits-dan-rasanya-juara-24Mdv22VUHd" target="_blank">
+                https://kumparan.com/seputar-jakarta/4-kuliner-depok-yang-hits-dan-rasanya-juara-24Mdv22VUHd
+            </a>
+        </p>
+
+        <p>
+            Seputar Jakarta. (2024). 
+            <i>Sop Durian Margando, tempat menikmati olahan durian lezat di Depok.</i> 
+            Diakses pada 30 Maret 2026, dari 
+            <a href="https://kumparan.com/seputar-jakarta/sop-durian-margando-tempat-menikmati-olahan-durian-lezat-di-depok-23x4Az7xPt3" target="_blank">
+                https://kumparan.com/seputar-jakarta/sop-durian-margando-tempat-menikmati-olahan-durian-lezat-di-depok-23x4Az7xPt3
+            </a>
+        </p>
+
+    </div>
+</section>
+<div class="nav-button">
+    <a href="simpulan.html">Previous</a>
+    <a href="lampiran.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:87%"></div>
+    <p class="progress-text">Halaman 7 dari 8</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>

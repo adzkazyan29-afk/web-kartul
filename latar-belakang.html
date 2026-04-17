@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latar Belakang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav>
+    <a href="index.html">Home</a>
+</nav>
+<section>
+    <h2>Latar Belakang</h2>
+    <p>
+        Industri kuliner yang semakin kompetitif menuntut pelaku usaha memiliki strategi, inovasi, 
+        dan kemampuan beradaptasi. Sop Durian Margando menjadi contoh usaha yang berkembang dengan 
+        menjaga kualitas, menambah variasi menu, serta menerapkan promosi dan pelayanan yang baik. 
+        Di tengah tantangan seperti pandemi dan persaingan, usaha ini terus beradaptasi untuk 
+        mempertahankan minat konsumen. Penelitian ini bertujuan untuk memahami perkembangan, strategi, 
+        dan ketahanan usaha tersebut.
+    </p>
+    
+</section>
+<div class="nav-button">
+    <a href="index.html">Previous</a>
+    <a href="rumusan-masalah.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:25%"></div>
+    <p class="progress-text">Halaman 2 dari 8</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>

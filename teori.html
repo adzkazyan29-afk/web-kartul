@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teori Pendukung</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<section>
+    <h2>Teori Pendukung</h2>
+
+    <!-- INOVASI -->
+    <h3>1. Pengertian Inovasi</h3>
+
+    <p>Menurut Everett M. Rogers (2010), inovasi adalah ide, gagasan, objek, atau praktik yang dianggap baru oleh seseorang atau kelompok, yang diadopsi untuk diterapkan.</p>
+
+    <!-- STRATEGI -->
+    <h3>2. Pengertian Strategi</h3>
+
+    <p>Menurut Michael Porter (1980), strategi adalah cara perusahaan untuk mencapai keunggulan bersaing melalui pemilihan posisi yang tepat di dalam industri.</p>
+
+    <!-- KETAHANAN USAHA -->
+    <h3>3. Pengertian Ketahanan Usaha</h3>
+
+    <p>Menurut Sutrisno (2010), ketahanan usaha adalah kemampuan suatu usaha untuk bertahan, berkembang, dan menghadapi berbagai tantangan atau risiko yang muncul.</p>
+
+</section>
+<div class="nav-button">
+    <a href="rumusan-masalah.html">Previous</a>
+    <a href="pembahasan.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:50%"></div>
+    <p class="progress-text">Halaman 4 dari 8</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>

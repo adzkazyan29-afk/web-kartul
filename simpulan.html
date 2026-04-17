@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simpulan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("fade-in");
+});
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e){
+        if(link.href && link.target !== "_blank"){
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 800); /* dari 300 → 800 biar lebih halus */
+        }
+    });
+});
+</script>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<section>
+    <h2>Simpulan</h2>
+
+    <p>
+        Strategi yang tepat serta inovasi menu berperan penting dalam menarik dan mempertahankan konsumen. 
+        Menu baru seperti sop durian topping astor dan boba dapat meningkatkan daya tarik produk. 
+        Dengan hal tersebut, usaha dapat bertahan dan bersaing di pasar kuliner.
+    </p>
+</section>
+<div class="nav-button">
+    <a href="pembahasan.html">Previous</a>
+    <a href="daftar-pustaka.html">Next</a>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:75%"></div>
+    <p class="progress-text">Halaman 6 dari 8</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+    let scrollTop = document.documentElement.scrollTop;
+    let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = progress + "%";
+});
+</script>
+</body>
+<div id="progress-bar"></div>
+</html>
